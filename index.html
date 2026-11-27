@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RedSafio | Servidor de Minecraft</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#ff1e2d;
+  --red-deep:#9e0011;
+  --black:#050505;
+  --panel:rgba(22,5,6,.72);
+  --line:rgba(255,30,45,.35);
+  --text:#f7eaea;
+  --muted:#b99a9a;
+  --purple:#a855f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--text);
+  font-family:Inter,system-ui,sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+h1,h2,h3,.brand,.btn,.spin-btn{font-family:Orbitron,sans-serif}
+a{color:inherit;text-decoration:none}
+
+/* ---------- Fondo animado ---------- */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.vignette{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 35%,#000 100%);
+}
+.glow{
+  position:fixed;left:0;top:0;width:520px;height:520px;z-index:2;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,30,45,.22),transparent 60%);
+  border-radius:50%;mix-blend-mode:screen;transition:transform .08s linear;
+}
+main,nav,footer{position:relative;z-index:3}
+
+/* ---------- Navegación ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 6vw;
+  background:rgba(5,5,5,.6);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  transition:padding .3s;
+}
+nav.scrolled{padding:8px 6vw}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.2rem;letter-spacing:1px}
+.brand img{width:42px;height:42px;border-radius:8px;box-shadow:0 0 16px rgba(255,30,45,.6)}
+.brand span{color:var(--red)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-weight:500;color:var(--muted);position:relative;transition:color .2s}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--red);
+  box-shadow:0 0 8px var(--red);transition:width .3s;
+}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+
+/* ---------- Hero ---------- */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px 6vw 60px;position:relative;
+}
+.logo{
+  width:min(300px,62vw);height:auto;border-radius:24px;
+  filter:drop-shadow(0 0 30px rgba(255,30,45,.7));
+  animation:float 5s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(1deg)}}
+.hero h1{
+  font-size:clamp(3rem,10vw,7rem);font-weight:900;margin-top:24px;letter-spacing:2px;
+  line-height:1;text-transform:none;
+}
+.hero h1 .red{color:var(--red);text-shadow:0 0 25px rgba(255,30,45,.9),0 0 60px rgba(255,30,45,.5)}
+.hero h1 .white{color:#fff;text-shadow:0 0 20px rgba(255,255,255,.4)}
+.tagline{color:var(--muted);font-size:clamp(1rem,2.2vw,1.25rem);margin:18px 0 34px;max-width:560px}
+.typing{color:var(--red);font-weight:600;min-height:1.4em}
+.typing::after{content:"|";margin-left:3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.ip-box{
+  display:flex;align-items:center;gap:10px;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:8px 8px 8px 20px;backdrop-filter:blur(8px);
+  box-shadow:0 0 30px rgba(255,30,45,.15);
+}
+.ip-box code{font-family:Orbitron,sans-serif;font-size:1.05rem;color:#fff;letter-spacing:1px}
+.btn{
+  border:0;cursor:pointer;padding:14px 26px;border-radius:12px;font-weight:800;font-size:.9rem;
+  letter-spacing:1px;text-transform:uppercase;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--red),var(--red-deep));
+  box-shadow:0 8px 24px rgba(255,30,45,.35);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 34px rgba(255,30,45,.6)}
+.btn:active{transform:scale(.97)}
+.btn::before{
+  content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);
+  transition:left .6s;
+}
+.btn:hover::before{left:140%}
+.btn.ghost{background:transparent;border:2px solid var(--red);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,30,45,.12)}
+.actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.scroll-hint{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  width:26px;height:42px;border:2px solid var(--red);border-radius:20px;
+}
+.scroll-hint::after{
+  content:"";position:absolute;left:50%;top:7px;width:4px;height:9px;margin-left:-2px;
+  background:var(--red);border-radius:2px;animation:wheel 1.6s infinite;
+}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+
+/* ---------- Secciones ---------- */
+section{padding:110px 6vw;max-width:1200px;margin:0 auto}
+.eyebrow{color:var(--red);font-weight:600;letter-spacing:4px;text-transform:uppercase;font-size:.8rem}
+.title{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;margin:10px 0 40px;line-height:1.1}
+.title span{color:var(--red);text-shadow:0 0 20px rgba(255,30,45,.6)}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Ruleta ---------- */
+.ruleta-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.wheel-area{position:relative;width:min(420px,85vw);aspect-ratio:1;margin:0 auto}
+.pointer{
+  position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:5;
+  width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;
+  border-top:30px solid #fff;filter:drop-shadow(0 0 8px var(--red));
+}
+.wheel{
+  position:absolute;inset:0;border-radius:50%;
+  border:8px solid #1b0203;
+  box-shadow:0 0 0 4px var(--red),0 0 50px rgba(255,30,45,.55),inset 0 0 40px rgba(0,0,0,.7);
+  transition:transform 4.2s cubic-bezier(.17,.67,.2,1);
+  cursor:pointer;overflow:hidden;
+}
+.label{position:absolute;inset:0}
+.label span{
+  position:absolute;top:13%;left:50%;transform:translateX(-50%);
+  font-weight:800;font-size:.78rem;color:#fff;text-transform:uppercase;letter-spacing:.5px;
+  text-shadow:0 1px 4px #000;white-space:nowrap;
+}
+.hub{
+  position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#444 35%,#111);z-index:4;
+  box-shadow:0 0 0 6px #000,0 0 25px var(--red);
+  display:grid;place-items:center;font-family:Orbitron;font-weight:900;color:var(--red);font-size:.7rem;
+}
+.spin-btn{
+  margin-top:34px;border:0;cursor:pointer;padding:16px 40px;border-radius:14px;color:#fff;
+  font-weight:900;letter-spacing:2px;font-size:1rem;
+  background:linear-gradient(135deg,#ff3b47,var(--red-deep));
+  box-shadow:0 0 0 2px #000,0 0 0 4px var(--red),0 10px 30px rgba(255,30,45,.5);
+  transition:transform .2s;
+}
+.spin-btn:hover:not(:disabled){transform:scale(1.06)}
+.spin-btn:disabled{opacity:.5;cursor:not-allowed}
+.result{
+  margin-top:22px;min-height:2em;font-family:Orbitron;font-weight:800;font-size:1.25rem;color:#fff;
+  text-shadow:0 0 14px var(--red);
+}
+.ruleta-info h3{font-size:1.6rem;margin-bottom:14px}
+.ruleta-info p{color:var(--muted);line-height:1.7;margin-bottom:14px}
+.ruleta-info .note{font-size:.85rem;color:#8c7474;border-left:3px solid var(--red);padding-left:12px}
+
+/* ---------- Tarjetas ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px 26px;
+  backdrop-filter:blur(8px);position:relative;overflow:hidden;
+  transition:transform .15s ease-out,box-shadow .3s,border-color .3s;transform-style:preserve-3d;
+}
+.card::before{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,30,45,.25),transparent 55%);
+}
+.card:hover{border-color:var(--red);box-shadow:0 0 40px rgba(255,30,45,.35)}
+.card:hover::before{opacity:1}
+.icon{
+  width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-size:1.7rem;
+  background:linear-gradient(135deg,rgba(255,30,45,.25),rgba(168,85,247,.2));
+  border:1px solid var(--line);margin-bottom:20px;
+}
+.card h3{font-size:1.1rem;margin-bottom:10px}
+.card p{color:var(--muted);line-height:1.6;font-size:.95rem}
+
+/* ---------- Pasos ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;position:relative}
+.step{text-align:center;padding:10px}
+.step .num{
+  width:70px;height:70px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
+  font-family:Orbitron;font-weight:900;font-size:1.6rem;color:#fff;
+  background:var(--red);box-shadow:0 0 0 6px rgba(255,30,45,.15),0 0 30px var(--red);
+  animation:pulse 2.4s infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px rgba(255,30,45,.15),0 0 30px var(--red)}50%{box-shadow:0 0 0 14px rgba(255,30,45,.05),0 0 50px var(--red)}}
+.step h3{margin-bottom:8px}
+.step p{color:var(--muted);line-height:1.6}
+
+/* ---------- Pie ---------- */
+footer{
+  text-align:center;padding:50px 6vw 40px;border-top:1px solid var(--line);
+  background:linear-gradient(to top,rgba(255,30,45,.08),transparent);
+  color:var(--muted);font-size:.9rem;
+}
+footer .brand{justify-content:center;margin-bottom:12px}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;bottom:30px;left:50%;transform:translate(-50%,160px);z-index:10;
+  background:#120304;border:1px solid var(--red);color:#fff;padding:14px 24px;border-radius:12px;
+  box-shadow:0 0 30px rgba(255,30,45,.5);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);
+  font-weight:600;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:820px){
+  .ruleta-wrap{grid-template-columns:1fr;text-align:center}
+  .nav-links{display:none}
+  section{padding:80px 6vw}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div class="vignette"></div>
+<div class="glow" id="glow"></div>
+
+<nav id="nav">
+  <a href="#inicio" class="brand"><img src="logo.png" alt="Logo RedSafio">RED<span>SAFIO</span></a>
+  <div class="nav-links">
+    <a href="#ruleta">Ruleta</a>
+    <a href="#features">Características</a>
+    <a href="#unirse">Unirse</a>
+    <a href="/api/auth/logout">Salir</a>
+  </div>
+</nav>
+
+<main>
+  <header class="hero" id="inicio">
+    <img class="logo" src="logo.png" alt="Logo de RedSafio">
+    <h1><span class="red">Red</span><span class="white">Safio</span></h1>
+    <p class="tagline">Un servidor de Minecraft con estilo propio: rojo, negro y mucha emoción.</p>
+    <div class="typing" id="typing"></div>
+
+    <div class="actions">
+      <div class="ip-box">
+        <code id="ip">play.redsafio.net</code>
+        <button class="btn" id="copyBtn">Copiar IP</button>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn ghost" href="#ruleta">Probar la ruleta</a>
+    </div>
+    <div class="scroll-hint"></div>
+  </header>
+
+  <section id="ruleta">
+    <div class="ruleta-wrap">
+      <div class="reveal">
+        <div class="wheel-area">
+          <div class="pointer"></div>
+          <div class="wheel" id="wheel" title="Haz clic para girar"></div>
+          <div class="hub">RS</div>
+        </div>
+        <div style="text-align:center">
+          <button class="spin-btn" id="spinBtn">¡Girar!</button>
+          <div class="result" id="result">Gira la ruleta</div>
+        </div>
+      </div>
+      <div class="ruleta-info reveal">
+        <p class="eyebrow">Sorteo de diversión</p>
+        <h2 class="title" style="margin:10px 0 20px">La <span>ruleta</span> de RedSafio</h2>
+        <h3>¿Qué te toca hoy?</h3>
+        <p>Gira la ruleta y descubre tu recompensa del día. Es solo un juego de la comunidad, sin dinero real de por medio.</p>
+        <p class="note">Las recompensas son simbólicas y se canjean dentro del servidor si el staff lo confirma.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <p class="eyebrow reveal">Lo que encontrarás</p>
+    <h2 class="title reveal">Hecho para <span>jugar</span></h2>
+    <div class="grid">
+      <article class="card reveal" data-tilt>
+        <div class="icon">⚔️</div>
+        <h3>Aventura PvE</h3>
+        <p>Mazmorras, jefes y misiones pensadas para jugar en equipo con tus amigos.</p>
+      </article>
+      <article class="card reveal" data-tilt>
+        <div class="icon">💎</div>
+        <h3>Economía viva</h3>
+        <p>Mina, comercia y construye tu imperio con una economía equilibrada.</p>
+      </article>
+      <article class="card reveal" data-tilt>
+        <div class="icon">🏰</div>
+        <h3>Construcciones épicas</h3>
+        <p>Un mundo amplio con zonas protegidas para que tus proyectos brillen.</p>
+      </article>
+      <article class="card reveal" data-tilt>
+        <div class="icon">🛡️</div>
+        <h3>Comunidad activa</h3>
+        <p>Staff atento, eventos semanales y un Discord donde siempre pasa algo.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="unirse">
+    <p class="eyebrow reveal">Empieza ya</p>
+    <h2 class="title reveal">Cómo <span>unirte</span></h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">1</div>
+        <h3>Copia la IP</h3>
+        <p>Pulsa el botón de arriba para copiar la dirección del servidor.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">2</div>
+        <h3>Abre Minecraft</h3>
+        <p>Entra en Multijugador, añade un servidor y pega la IP.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">3</div>
+        <h3>¡A jugar!</h3>
+        <p>Elige tu clase, gira la ruleta y empieza tu leyenda en RedSafio.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="brand"><img src="logo.png" alt="">RED<span>SAFIO</span></div>
+  <p>© 2026 RedSafio · Todos los derechos reservados</p>
+</footer>
+
+<div class="toast" id="toast">IP copiada al portapapeles</div>
+
+<script>
+/* ===== Configuración ===== */
+const SERVER_IP = 'play.redsafio.net'; // cambia esta IP por la de tu servidor
+document.getElementById('ip').textContent = SERVER_IP;
+
+/* ===== Toast ===== */
+const toast = document.getElementById('toast');
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(showToast.t);
+  showToast.t = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+/* ===== Copiar IP ===== */
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  try{
+    await navigator.clipboard.writeText(SERVER_IP);
+    showToast('IP copiada: ' + SERVER_IP);
+  }catch(e){
+    // Respaldo si el portapapeles no está disponible en el visor
+    const t = document.createElement('textarea');
+    t.value = SERVER_IP; document.body.appendChild(t); t.select();
+    let ok = false;
+    try{ ok = document.execCommand('copy'); }catch(_){}
+    t.remove();
+    showToast(ok ? 'IP copiada: ' + SERVER_IP : 'Copia manualmente: ' + SERVER_IP);
+  }
+});
+
+/* ===== Texto con efecto de escritura ===== */
+const phrases = ['Lucha. Construye. Gana.', 'Mazmorras en equipo', 'Tu leyenda empieza aquí'];
+let pi = 0, ci = 0, deleting = false;
+const typingEl = document.getElementById('typing');
+function typeLoop(){
+  const word = phrases[pi];
+  typingEl.textContent = word.slice(0, ci);
+  if(!deleting && ci < word.length){ ci++; setTimeout(typeLoop, 70); }
+  else if(!deleting){ deleting = true; setTimeout(typeLoop, 1600); }
+  else if(ci > 0){ ci--; setTimeout(typeLoop, 35); }
+  else { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(typeLoop, 300); }
+}
+typeLoop();
+
+/* ===== Fondo de partículas ===== */
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+let W, H, pts = [];
+function resize(){
+  W = canvas.width = innerWidth;
+  H = canvas.height = innerHeight;
+  const n = Math.min(90, Math.floor(W * H / 18000));
+  pts = Array.from({length:n}, () => ({
+    x: Math.random()*W, y: Math.random()*H,
+    vx: (Math.random()-.5)*.45, vy: (Math.random()-.5)*.45
+  }));
+}
+addEventListener('resize', resize);
+resize();
+
+let mouse = {x:-9999, y:-9999};
+function drawBg(){
+  ctx.clearRect(0,0,W,H);
+  for(const p of pts){
+    // Las partículas se alejan suavemente del cursor
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx*dx + dy*dy;
+    if(d2 < 16000){ p.vx += dx*0.00004; p.vy += dy*0.00004; }
+    p.vx *= .995; p.vy *= .995;
+    p.x += p.vx; p.y += p.vy;
+    if(p.x < 0 || p.x > W) p.vx *= -1;
+    if(p.y < 0 || p.y > H) p.vy *= -1;
+    ctx.fillStyle = 'rgba(255,40,50,.85)';
+    ctx.fillRect(p.x, p.y, 2, 2);
+  }
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const a = pts[i], b = pts[j];
+      const dx = a.x-b.x, dy = a.y-b.y, d = dx*dx+dy*dy;
+      if(d < 14000){
+        ctx.strokeStyle = `rgba(255,30,45,${.28*(1-d/14000)})`;
+        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+/* ===== Brillo que sigue al cursor ===== */
+const glow = document.getElementById('glow');
+addEventListener('mousemove', e => {
+  mouse.x = e.clientX; mouse.y = e.clientY;
+  glow.style.transform = `translate(${e.clientX-260}px, ${e.clientY-260}px)`;
+});
+
+/* ===== Navbar al hacer scroll ===== */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
+
+/* ===== Revelado al hacer scroll ===== */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold: .15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ===== Tarjetas con inclinación 3D y brillo ===== */
+document.querySelectorAll('[data-tilt]').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.transform = `perspective(800px) rotateX(${(0.5-py)*14}deg) rotateY(${(px-0.5)*14}deg)`;
+    el.style.setProperty('--mx', (px*100)+'%');
+    el.style.setProperty('--my', (py*100)+'%');
+  });
+  el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+});
+
+/* ===== Ruleta ===== */
+const prizes = ['Kit inicial','x2 de XP','Diamante','Espada épica','Sin premio','Caja misteriosa','Título VIP','Otra vez'];
+const SEG = 360 / prizes.length;
+const wheel = document.getElementById('wheel');
+const spinBtn = document.getElementById('spinBtn');
+const resultEl = document.getElementById('result');
+
+// Segmentos alternos rojo / negro
+const stops = prizes.map((_, i) => {
+  const c = i % 2 ? '#0c0c0c' : '#c4000f';
+  return `${c} ${i*SEG}deg ${(i+1)*SEG}deg`;
+});
+wheel.style.background = `conic-gradient(${stops.join(',')})`;
+
+// Etiquetas
+prizes.forEach((p, i) => {
+  const box = document.createElement('div');
+  box.className = 'label';
+  box.style.transform = `rotate(${i*SEG + SEG/2}deg)`;
+  const s = document.createElement('span');
+  s.textContent = p;
+  box.appendChild(s);
+  wheel.appendChild(box);
+});
+
+let rot = 0, spinning = false;
+function spin(){
+  if(spinning) return;
+  spinning = true;
+  spinBtn.disabled = true;
+  resultEl.textContent = 'Girando...';
+
+  const i = Math.floor(Math.random() * prizes.length);
+  const base = Math.ceil(rot / 360) * 360;
+  // 6 vueltas completas + ajuste para que el puntero (arriba) caiga en el segmento i
+  rot = base + 360*6 + (360 - (i*SEG + SEG/2));
+  wheel.style.transform = `rotate(${rot}deg)`;
+
+  setTimeout(() => {
+    spinning = false;
+    spinBtn.disabled = false;
+    const prize = prizes[i];
+    resultEl.textContent = prize === 'Sin premio' ? 'Otra vez será...' : '¡Te tocó: ' + prize + '!';
+  }, 4300);
+}
+spinBtn.addEventListener('click', spin);
+wheel.addEventListener('click', spin);
+</script>
+</body>
+</html>
