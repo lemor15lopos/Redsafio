@@ -622,6 +622,61 @@ body {
   color: var(--rojo) !important;
 }
 
+/* ---------- Tablón de anuncios ---------- */
+.announce-board {
+  margin-top: 30px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.board-title {
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #ffffff;
+  margin-bottom: 14px;
+  text-shadow: 0 0 10px var(--rojo);
+}
+
+.announce-list {
+  display: grid;
+  gap: 12px;
+}
+
+.announce-card {
+  padding: 16px 18px;
+  background: linear-gradient(160deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--rojo-oscuro);
+  border-left: 3px solid var(--rojo);
+  border-radius: 10px;
+  text-align: left;
+}
+
+.announce-card h3 {
+  font-family: var(--display);
+  font-size: 16px;
+  color: #ffffff;
+  margin: 4px 0 6px;
+}
+
+.announce-card p {
+  color: var(--texto-suave);
+  line-height: 1.5;
+}
+
+.announce-date {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--rojo);
+}
+
+.announce-empty {
+  color: var(--texto-suave);
+  text-align: center;
+}
+
 /* ---------- Servidores ---------- */
 .server-grid {
   display: grid;
