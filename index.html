@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RedSafio</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ PANTALLA DE INICIO DE SESIÓN ============ -->
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <img src="logo.png" alt="Logo RedSafio" class="auth-logo">
+
+      <div class="tabs">
+        <button class="tab active" id="tabLogin" type="button">Iniciar sesión</button>
+        <button class="tab" id="tabRegister" type="button">Registrarse</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" autocomplete="off">
+        <label for="loginUser">Nombre de usuario</label>
+        <input type="text" id="loginUser" required>
+
+        <label for="loginPass">Contraseña</label>
+        <input type="password" id="loginPass" required>
+
+        <p class="error" id="loginError"></p>
+        <button type="submit" class="submit-btn">Entrar</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden" autocomplete="off">
+        <label for="regUser">Nombre de usuario</label>
+        <input type="text" id="regUser" required>
+
+        <label for="regPass">Contraseña</label>
+        <input type="password" id="regPass" required>
+
+        <label for="regPass2">Repetir contraseña</label>
+        <input type="password" id="regPass2" required>
+
+        <p class="error" id="registerError"></p>
+        <p class="success" id="registerOk"></p>
+        <button type="submit" class="submit-btn">Crear cuenta</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ APLICACIÓN (tras iniciar sesión) ============ -->
+  <div id="appScreen" class="hidden">
+
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar" aria-hidden="true">
+      <div class="sidebar-brand">RED<span>SAFIO</span></div>
+      <nav>
+        <ul>
+          <li><a href="#" class="nav-link active" data-page="inicio"><span class="nav-icon">01</span>Inicio</a></li>
+          <li><a href="#" class="nav-link" data-page="normas"><span class="nav-icon">02</span>Normas</a></li>
+          <li><a href="#" class="nav-link" data-page="modpack"><span class="nav-icon">03</span>ModPack</a></li>
+          <li><a href="#" class="nav-link" data-page="servidores"><span class="nav-icon">04</span>Servidores</a></li>
+        </ul>
+      </nav>
+      <button class="logout-btn" id="logoutBtn" type="button">Cerrar sesión</button>
+    </aside>
+
+    <main class="content">
+
+      <!-- ---------- INICIO ---------- -->
+      <section class="page active" id="page-inicio">
+        <div class="hero">
+          <img src="logo.png" alt="Logo RedSafio" class="home-logo">
+          <h1 class="title">REDSAFIO</h1>
+          <p class="subtitle">Servidor de Minecraft Java · Forge 1.20.1</p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <span class="info-label">Versión</span>
+            <span class="info-value">Forge 1.20.1</span>
+          </div>
+          <div class="info-card">
+            <span class="info-label">Edición</span>
+            <span class="info-value">Java</span>
+          </div>
+          <div class="info-card">
+            <span class="info-label">Estilo</span>
+            <span class="info-value">Medieval</span>
+          </div>
+        </div>
+
+        <div class="ip-box">
+          <span class="info-label">IP del servidor</span>
+          <div class="ip-row">
+            <code class="ip-text" id="ipText">••••••••••••••••</code>
+            <button class="neon-btn" id="revealBtn" type="button">Mostrar</button>
+            <button class="neon-btn ghost" id="copyBtn" type="button" disabled>Copiar</button>
+          </div>
+        </div>
+
+        <p class="intro">
+          Bienvenido a RedSafio. Revisa las normas antes de entrar y consulta el ModPack
+          para preparar tu cliente.
+        </p>
+      </section>
+
+      <!-- ---------- NORMAS ---------- -->
+      <section class="page" id="page-normas">
+        <h2 class="page-title">Normas del servidor</h2>
+        <p class="page-sub">Cumplirlas es obligatorio para seguir jugando.</p>
+
+        <ol class="rules">
+          <li>
+            <h3>2 horas máximas diarias</h3>
+          </li>
+          <li>
+            <h3>No grifear</h3>
+          </li>
+          <li>
+            <h3>No PvP</h3>
+          </li>
+          <li>
+            <h3>Respetar la intimidad de otros</h3>
+            <p>No abrir cofres ni entrar en bases ajenas.</p>
+          </li>
+          <li>
+            <h3>Respetar a cada uno</h3>
+            <p>Respetar la sexualidad y los gustos de cada persona.</p>
+          </li>
+          <li>
+            <h3>No cheats</h3>
+            <p>Nada de X-ray ni trampas similares.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ---------- MODPACK ---------- -->
+      <section class="page" id="page-modpack">
+        <h2 class="page-title">ModPack</h2>
+        <p class="page-sub">Carpeta de mods: <code class="path">/mods</code></p>
+
+        <div class="download-row">
+          <a class="neon-btn download-btn" id="downloadBtn" href="#" download>Descargar ModPack</a>
+        </div>
+
+        <div class="mod-grid" id="modGrid"></div>
+      </section>
+
+      <!-- ---------- SERVIDORES ---------- -->
+      <section class="page" id="page-servidores">
+        <h2 class="page-title">Servidores</h2>
+        <p class="page-sub">Todas las temporadas de RedSafio</p>
+
+        <div class="server-grid" id="serverGrid"></div>
+
+        <div class="server-detail hidden" id="serverDetail">
+          <img id="detailLogo" class="server-detail-logo" alt="">
+          <span class="season" id="detailSeason"></span>
+          <h3 id="detailName"></h3>
+          <p id="detailDesc"></p>
+          <button class="neon-btn ghost" id="backServers" type="button">Volver</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // ============ CONFIGURACIÓN ============
+    // Cambia esta IP por la real del servidor.
+    const SERVER_IP = 'tu-ip-aqui.ejemplo.com';
+
+    // Fecha y hora a partir de la cual se podrá ver la IP.
+    // Formato: AAAA-MM-DDTHH:MM:SS (hora local). Cámbiala desde aquí.
+    const IP_UNLOCK_DATE = '2027-01-01T00:00:00';
+
+    // Enlace de descarga del modpack (.zip o similar).
+    const MODPACK_URL = 'tu-enlace-del-modpack.zip';
+    document.getElementById('downloadBtn').href = MODPACK_URL;
+
+    // Cuenta por defecto: usuario Lemor, contraseña Safio
+    const DEFAULT_USER = { user: 'Lemor', pass: 'Safio' };
+
+    // ============ USUARIOS ============
+    function getUsers() {
+      let users = [];
+      try {
+        users = JSON.parse(localStorage.getItem('redsafio_users')) || [];
+      } catch (e) {
+        users = [];
+      }
+      if (!users.some(u => u.user === DEFAULT_USER.user)) {
+        users.unshift(DEFAULT_USER);
+      }
+      return users;
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem('redsafio_users', JSON.stringify(users));
+    }
+
+    // ============ ELEMENTOS ============
+    const authScreen = document.getElementById('authScreen');
+    const appScreen = document.getElementById('appScreen');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const loginError = document.getElementById('loginError');
+    const registerError = document.getElementById('registerError');
+    const registerOk = document.getElementById('registerOk');
+
+    // ============ LOGIN / REGISTRO ============
+    function showTab(isLogin) {
+      tabLogin.classList.toggle('active', isLogin);
+      tabRegister.classList.toggle('active', !isLogin);
+      loginForm.classList.toggle('hidden', !isLogin);
+      registerForm.classList.toggle('hidden', isLogin);
+      loginError.textContent = '';
+      registerError.textContent = '';
+      registerOk.textContent = '';
+    }
+    tabLogin.addEventListener('click', () => showTab(true));
+    tabRegister.addEventListener('click', () => showTab(false));
+
+    function showApp(loggedIn) {
+      authScreen.classList.toggle('hidden', loggedIn);
+      appScreen.classList.toggle('hidden', !loggedIn);
+      if (!loggedIn) setMenu(false);
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const found = getUsers().find(u => u.user === user && u.pass === pass);
+
+      if (found) {
+        sessionStorage.setItem('redsafio_session', found.user);
+        loginForm.reset();
+        loginError.textContent = '';
+        showPage('inicio');
+        showApp(true);
+      } else {
+        loginError.textContent = 'Usuario o contraseña incorrectos.';
+      }
+    });
+
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('regUser').value.trim();
+      const pass = document.getElementById('regPass').value;
+      const pass2 = document.getElementById('regPass2').value;
+      const users = getUsers();
+
+      registerOk.textContent = '';
+      if (user.length < 3) {
+        registerError.textContent = 'El usuario debe tener al menos 3 caracteres.';
+      } else if (pass.length < 4) {
+        registerError.textContent = 'La contraseña debe tener al menos 4 caracteres.';
+      } else if (pass !== pass2) {
+        registerError.textContent = 'Las contraseñas no coinciden.';
+      } else if (users.some(u => u.user === user)) {
+        registerError.textContent = 'Ese nombre de usuario ya existe.';
+      } else {
+        users.push({ user, pass });
+        saveUsers(users);
+        registerForm.reset();
+        registerError.textContent = '';
+        registerOk.textContent = 'Cuenta creada. Ya puedes iniciar sesión.';
+      }
+    });
+
+    // ============ CERRAR SESIÓN ============
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      if (!confirm('¿Seguro que quieres cerrar sesión?')) return;
+      sessionStorage.removeItem('redsafio_session');
+      showTab(true);
+      showApp(false);
+    });
+
+    // ============ MENÚ LATERAL ============
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    function setMenu(open) {
+      sidebar.classList.toggle('open', open);
+      overlay.classList.toggle('show', open);
+      menuBtn.classList.toggle('active', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      sidebar.setAttribute('aria-hidden', String(!open));
+    }
+
+    menuBtn.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+    overlay.addEventListener('click', () => setMenu(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setMenu(false);
+    });
+
+    // ============ NAVEGACIÓN ENTRE APARTADOS ============
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.toggle('active', p.id === 'page-' + name);
+      });
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.classList.toggle('active', a.dataset.page === name);
+      });
+      document.querySelector('.content').scrollTop = 0;
+      if (name === 'servidores') volverAlListado();
+      window.scrollTo(0, 0);
+    }
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage(link.dataset.page);
+        setMenu(false);
+      });
+    });
+
+    // ============ IP DEL SERVIDOR (con cuenta atrás) ============
+    const ipText = document.getElementById('ipText');
+    const revealBtn = document.getElementById('revealBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const unlockTime = new Date(IP_UNLOCK_DATE).getTime();
+    let ipVisible = false;
+
+    function formatTiempo(ms) {
+      const total = Math.floor(ms / 1000);
+      const d = Math.floor(total / 86400);
+      const h = Math.floor((total % 86400) / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return (d > 0 ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s);
+    }
+
+    function actualizarIp() {
+      const restante = unlockTime - Date.now();
+      if (restante > 0) {
+        // Bloqueada: muestra la cuenta atrás en lugar de la IP
+        ipVisible = false;
+        ipText.textContent = 'Disponible en ' + formatTiempo(restante);
+        revealBtn.disabled = true;
+        revealBtn.textContent = 'Bloqueada';
+        copyBtn.disabled = true;
+      } else {
+        // Desbloqueada: funciona como antes
+        revealBtn.disabled = false;
+        ipText.textContent = ipVisible ? SERVER_IP : '••••••••••••••••';
+        revealBtn.textContent = ipVisible ? 'Ocultar' : 'Mostrar';
+        copyBtn.disabled = !ipVisible;
+      }
+    }
+
+    revealBtn.addEventListener('click', () => {
+      ipVisible = !ipVisible;
+      actualizarIp();
+    });
+
+    actualizarIp();
+    setInterval(actualizarIp, 1000);
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(SERVER_IP).then(() => {
+        copyBtn.textContent = '¡Copiado!';
+        setTimeout(() => copyBtn.textContent = 'Copiar', 1500);
+      });
+    });
+
+    // ============ MODS DEL MODPACK ============
+    const MODS = [
+      { name: 'PlayerTimeLimit JM', cat: 'Servidor', desc: 'Limita el tiempo de juego de cada jugador.' },
+      { name: 'Medieval Buildings [Nether Edition]', cat: 'Construcción', desc: 'Añade edificios de estilo medieval con variantes del Nether.' },
+      { name: 'Guard Villagers', cat: 'Mobs', desc: 'Los aldeanos pueden convertirse en guardias que protegen la aldea y luchan a tu lado.' },
+      { name: "ChoiceTheorem's Overhauled Village", cat: 'Mundo', desc: 'Rediseña las aldeas con nuevas casas, estructuras y aldeanos.' },
+      { name: 'Conquest Reforged', cat: 'Combate', desc: 'Añade armas, armaduras y equipo para combates de estilo medieval.' },
+      { name: 'Days in the Middle Ages', cat: 'Medieval', desc: 'Añade objetos, estructuras y ambientación de la Edad Media.' },
+      { name: 'Epic Knights: Shields, Armor and Weapons', cat: 'Combate', desc: 'Añade escudos, armaduras y armas medievales.' },
+      { name: 'Spartan Shields', cat: 'Combate', desc: 'Añade escudos de estilo espartano.' },
+      { name: 'Spartan Weaponry', cat: 'Combate', desc: 'Añade armas de estilo espartano.' },
+      { name: 'Forbidden and Arcanus', cat: 'Magia', desc: 'Añade una dimensión mágica, minerales y objetos de magia.' },
+      { name: 'Epic Fight', cat: 'Combate', desc: 'Renueva el combate con animaciones, habilidades y esquivas.' },
+      { name: 'The Roads More Travelled [TRMT]', cat: 'Mundo', desc: 'Añade caminos que conectan las estructuras del mundo.' },
+      { name: "MrCrayfish's Furniture Mod (Legacy)", cat: 'Decoración', desc: 'Añade muebles para decorar casas y castillos.' },
+      { name: "Macaw's Bridges", cat: 'Construcción', desc: 'Añade puentes con varios estilos de bloque.' },
+      { name: "Macaw's Doors", cat: 'Construcción', desc: 'Añade puertas con varios estilos de bloque.' },
+      { name: "Macaw's Trapdoors", cat: 'Construcción', desc: 'Añade trampillas con varios estilos de bloque.' },
+      { name: 'Ruleta', cat: 'Pendiente', desc: 'Resumen pendiente: indícame qué hace este mod y lo añado.' },
+      { name: "Mowzie's Mobs", cat: 'Mobs', desc: 'Añade mobs y jefes con animaciones detalladas.' },
+      { name: 'Ice and Fire: Dragons', cat: 'Dragones', desc: 'Añade dragones que se pueden criar, además de criaturas de hielo y fuego.' },
+      { name: 'Waystones', cat: 'Utilidad', desc: 'Añade piedras de teletransporte para viajar entre puntos del mundo.' },
+      { name: 'Architectury API', cat: 'Librería', desc: 'Librería que usan otros mods para funcionar.' },
+      { name: 'Cloth Config API', cat: 'Librería', desc: 'Librería para crear menús de configuración.' },
+      { name: 'Lithostitched', cat: 'Librería', desc: 'Herramienta para generar minerales y estructuras en el mundo.' },
+      { name: 'Valhelsia Core', cat: 'Librería', desc: 'Librería base para los mods de Valhelsia.' },
+      { name: 'GeckoLib', cat: 'Librería', desc: 'Librería de animaciones para mobs y objetos.' },
+      { name: 'Citadel', cat: 'Librería', desc: 'Librería de utilidades y animaciones para otros mods.' },
+      { name: 'Balm', cat: 'Librería', desc: 'Librería común que permite que los mods funcionen en distintos cargadores.' },
+      { name: 'Critters and Companions', cat: 'Mobs', desc: 'Añade animales pequeños que puedes encontrar, criar y tener como compañeros.' },
+      { name: 'Cyan Warrior Swords Mod', cat: 'Combate', desc: 'Añade espadas de guerrero de tonos cian.' },
+      { name: 'Carry On', cat: 'Utilidad', desc: 'Permite coger bloques y entidades, como mobs o cofres, y colocarlos en otro sitio.' },
+      { name: 'Vampirism', cat: 'Terror', desc: 'Añade una infección vampírica con habilidades, sed de sangre y cazadores de vampiros.' }
+    ];
+
+    const modGrid = document.getElementById('modGrid');
+    MODS.forEach(m => {
+      const card = document.createElement('article');
+      card.className = 'mod-card';
+      card.innerHTML = '<div class="mod-head"><h3></h3><span class="tag"></span></div><p></p>';
+      card.querySelector('h3').textContent = m.name;
+      card.querySelector('.tag').textContent = m.cat;
+      card.querySelector('p').textContent = m.desc;
+      modGrid.appendChild(card);
+    });
+
+    // ============ SERVIDORES ============
+    // Para cambiar logos o descripciones, edita estos datos.
+    // Los logos deben estar en la misma carpeta que index.html. El de Cobblecraft aún falta.
+    const SERVERS = [
+      { name: 'RedSafio S1', season: 'Temporada 1', logo: 'logo.png', desc: 'Descripción pendiente.' },
+      { name: 'Cobblecraft', season: 'Servidor anterior', logo: 'logo-cobblecraft.jpeg', desc: 'Descripción pendiente.' },
+      { name: 'RedSafio S2', season: 'Temporada actual', logo: 'logo-s2.jpg', desc: 'Servidor actual de RedSafio.' }
+    ];
+
+    const serverGrid = document.getElementById('serverGrid');
+    const serverDetail = document.getElementById('serverDetail');
+    const detailLogo = document.getElementById('detailLogo');
+    const detailSeason = document.getElementById('detailSeason');
+    const detailName = document.getElementById('detailName');
+    const detailDesc = document.getElementById('detailDesc');
+
+    function mostrarServidor(s) {
+      detailLogo.src = s.logo;
+      detailLogo.alt = 'Logo de ' + s.name;
+      detailSeason.textContent = s.season;
+      detailName.textContent = s.name;
+      detailDesc.textContent = s.desc;
+      serverGrid.classList.add('hidden');
+      serverDetail.classList.remove('hidden');
+    }
+
+    function volverAlListado() {
+      serverDetail.classList.add('hidden');
+      serverGrid.classList.remove('hidden');
+    }
+
+    SERVERS.forEach(s => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'server-card';
+
+      const img = document.createElement('img');
+      img.src = s.logo;
+      img.alt = 'Logo de ' + s.name;
+
+      const season = document.createElement('span');
+      season.className = 'season';
+      season.textContent = s.season;
+
+      const title = document.createElement('h3');
+      title.textContent = s.name;
+
+      card.append(img, season, title);
+      card.addEventListener('click', () => mostrarServidor(s));
+      serverGrid.appendChild(card);
+    });
+
+    document.getElementById('backServers').addEventListener('click', volverAlListado);
+
+    // ============ AL CARGAR ============
+    const hasSession = !!sessionStorage.getItem('redsafio_session');
+    showApp(hasSession);
+    if (hasSession) showPage('inicio');
+  </script>
+
+</body>
+</html>
