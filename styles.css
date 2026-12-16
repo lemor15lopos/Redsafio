@@ -622,25 +622,6 @@ body {
   color: var(--rojo) !important;
 }
 
-/* ---------- Banner ---------- */
-.banner {
-  display: block;
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  border: 1px solid var(--rojo-oscuro);
-  border-radius: 14px;
-  box-shadow: 0 0 24px var(--rojo-glow);
-  margin-bottom: -60px;
-  position: relative;
-}
-
-@media (max-width: 600px) {
-  .banner {
-    height: 160px;
-  }
-}
-
 /* ---------- Tablón de anuncios ---------- */
 .announce-board {
   margin-top: 30px;
