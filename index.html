@@ -116,7 +116,7 @@
         </div>
 
         <div class="social-row">
-          <a class="neon-btn ghost" id="linkDiscord" href="https://discord.gg/A7H6ZjDY" target="_blank" rel="noopener">Discord</a>
+          <a class="neon-btn ghost" id="linkDiscord" href="#" target="_blank" rel="noopener">Discord</a>
         </div>
 
         <p class="intro">
@@ -282,10 +282,8 @@
     document.getElementById('downloadBtn').href = MODPACK_URL;
 
     // Enlaces de redes sociales (cámbialos por los reales).
-    const SOCIAL = { discord: '#', youtube: '#', tiktok: '#' };
+    const SOCIAL = { discord: 'https://discord.gg/A7H6ZjDY' };
     document.getElementById('linkDiscord').href = SOCIAL.discord;
-    document.getElementById('linkYoutube').href = SOCIAL.youtube;
-    document.getElementById('linkTiktok').href = SOCIAL.tiktok;
 
     // Cuentas fijas: siempre disponibles en cualquier navegador
     const DEFAULT_USERS = [
@@ -620,9 +618,9 @@
     // Para cambiar logos o descripciones, edita estos datos.
     // Los logos deben estar en la misma carpeta que index.html. El de Cobblecraft aún falta.
     const SERVERS = [
-      { name: 'RedSafio S1', season: 'Temporada 1', logo: 'logo.png', desc: 'El primer servidor, solo pocos se han unido, tubo acción, bugs, muertes y amistades. El mundo estaba restringido por un muro de bedrock que llegaba a 3000 bloques de distancia del spawn y llegaba de la capa más alta a la mas baja .' },
-      { name: 'Cobblecraft', season: 'Servidor anterior', logo: 'logo-cobblecraft.jpeg', desc: 'Servidor de pokemon que duro 2 dias, por culpa de Zymbemberg que lanzó unas lamparas al suelo y el mundo explotó. No volvimos a entrar. (Nunca le perdonaremos >:c)' },
-      { name: 'RedSafio S2', season: 'Temporada actual', logo: 'logo-s2.jpg', desc: 'Servidor actual. Tematica, medieval, tendra mas acción y más importancia. Una nueva era llegará a la historia de Redsafio.' }
+      { name: 'RedSafio S1', season: 'Temporada 1', logo: 'logo.png', desc: 'Descripción pendiente.' },
+      { name: 'Cobblecraft', season: 'Servidor anterior', logo: 'logo-cobblecraft.jpeg', desc: 'Descripción pendiente.' },
+      { name: 'RedSafio S2', season: 'Temporada actual', logo: 'logo-s2.jpg', desc: 'Servidor actual de RedSafio.' }
     ];
 
     const serverGrid = document.getElementById('serverGrid');
