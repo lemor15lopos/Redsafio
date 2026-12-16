@@ -69,6 +69,7 @@
           <li><a href="#" class="nav-link" data-page="normas"><span class="nav-icon">02</span>Normas</a></li>
           <li><a href="#" class="nav-link" data-page="modpack"><span class="nav-icon">03</span>ModPack</a></li>
           <li><a href="#" class="nav-link" data-page="servidores"><span class="nav-icon">04</span>Servidores</a></li>
+          <li><a href="#" class="nav-link" data-page="anuncios"><span class="nav-icon">05</span>Anuncios</a></li>
         </ul>
       </nav>
       <button class="logout-btn" id="logoutBtn" type="button">Cerrar sesión</button>
@@ -126,7 +127,7 @@
 
         <ol class="rules">
           <li>
-            <h3>Tienes 2 horas máximas diarias</h3>
+            <h3>2 horas máximas diarias</h3>
           </li>
           <li>
             <h3>No grifear</h3>
@@ -177,6 +178,13 @@
         </div>
       </section>
 
+      <!-- ---------- ANUNCIOS ---------- -->
+      <section class="page" id="page-anuncios">
+        <h2 class="page-title">Anuncios</h2>
+        <p class="page-sub">Todos los anuncios de RedSafio</p>
+        <div class="announce-list" id="allAnnounces"></div>
+      </section>
+
     </main>
   </div>
 
@@ -187,7 +195,7 @@
 
     // Fecha y hora a partir de la cual se podrá ver la IP.
     // Formato: AAAA-MM-DDTHH:MM:SS (hora local). Cámbiala desde aquí.
-    const IP_UNLOCK_DATE = '2027-01-01T00:00:00';
+    const IP_UNLOCK_DATE = '2027-04-01T00:00:00';
 
     // Enlace de descarga del modpack (.zip o similar).
     const MODPACK_URL = 'tu-enlace-del-modpack.zip';
@@ -437,14 +445,7 @@
       { date: '2026-12-15', title: 'Bienvenidos a RedSafio S2', text: 'La temporada 2 ya está en marcha. Revisa las normas antes de entrar.' }
     ];
 
-    const announcementList = document.getElementById('announcementList');
-    if (ANNOUNCEMENTS.length === 0) {
-      const vacio = document.createElement('p');
-      vacio.className = 'announce-empty';
-      vacio.textContent = 'No hay anuncios por ahora.';
-      announcementList.appendChild(vacio);
-    }
-    ANNOUNCEMENTS.forEach(a => {
+    function crearAnuncio(a, esNovedad) {
       const card = document.createElement('article');
       card.className = 'announce-card';
 
@@ -459,15 +460,45 @@
       text.textContent = a.text;
 
       card.append(meta, title, text);
-      announcementList.appendChild(card);
-    });
+
+      if (esNovedad) {
+        card.classList.add('pinned');
+        const badge = document.createElement('span');
+        badge.className = 'novedad';
+        badge.textContent = 'Novedad!';
+        card.appendChild(badge);
+      }
+      return card;
+    }
+
+    function crearVacio() {
+      const vacio = document.createElement('p');
+      vacio.className = 'announce-empty';
+      vacio.textContent = 'No hay anuncios por ahora.';
+      return vacio;
+    }
+
+    // Inicio: solo se muestra el anuncio más nuevo (el primero de la lista)
+    const announcementList = document.getElementById('announcementList');
+    if (ANNOUNCEMENTS.length === 0) {
+      announcementList.appendChild(crearVacio());
+    } else {
+      announcementList.appendChild(crearAnuncio(ANNOUNCEMENTS[0], true));
+    }
+
+    // Apartado Anuncios: todos, con el más nuevo marcado
+    const allAnnounces = document.getElementById('allAnnounces');
+    if (ANNOUNCEMENTS.length === 0) {
+      allAnnounces.appendChild(crearVacio());
+    }
+    ANNOUNCEMENTS.forEach((a, i) => allAnnounces.appendChild(crearAnuncio(a, i === 0)));
 
     // ============ SERVIDORES ============
     // Para cambiar logos o descripciones, edita estos datos.
     // Los logos deben estar en la misma carpeta que index.html. El de Cobblecraft aún falta.
     const SERVERS = [
       { name: 'RedSafio S1', season: 'Temporada 1', logo: 'logo.png', desc: 'Descripción pendiente.' },
-      { name: 'Cobblecraft', season: 'Servidor anterior', logo: 'logo-cobblecraft.jpeg', desc: 'Descripción pendiente.' },
+      { name: 'Cobblecraft', season: 'Servidor anterior', logo: 'logo-cobblecraft.png', desc: 'Descripción pendiente.' },
       { name: 'RedSafio S2', season: 'Temporada actual', logo: 'logo-s2.jpg', desc: 'Servidor actual de RedSafio.' }
     ];
 
