@@ -191,6 +191,7 @@
         <div class="server-detail hidden" id="serverDetail">
           <img id="detailLogo" class="server-detail-logo" alt="">
           <span class="season" id="detailSeason"></span>
+          <span class="server-fecha" id="detailFecha"></span>
           <h3 id="detailName"></h3>
           <p id="detailDesc"></p>
           <button class="neon-btn ghost" id="backServers" type="button">Volver</button>
@@ -619,15 +620,16 @@
     // Para cambiar logos o descripciones, edita estos datos.
     // Los logos deben estar en la misma carpeta que index.html. El de Cobblecraft aún falta.
     const SERVERS = [
-      { name: 'RedSafio S1', season: 'Temporada 1', logo: 'logo.png', desc: 'El primer servidor, donde hubieron juegos, amistades y muertes, en un mundo delimitado por una muralla de bedrock desde 0,0 a 3000 bloques que llegaba desde la capa más alta a la más baja.' },
-      { name: 'Cobblecraft', season: 'Servidor anterior', logo: 'logo-cobblecraft.jpeg', desc: 'Mundo de Pokémon que duró 2 días con peleas, acompañantes y compañeros, nunca te perdonaremos Zymemberg.' },
-      { name: 'RedSafio S2', season: 'Temporada actual', logo: 'logo-s2.jpg', desc: 'Servidor actual y más epico de todos, con tematica medieval, dragones y muchas cosas más. Una nueva era se acerca.' }
+      { name: 'RedSafio S1', season: 'Temporada 1', fecha: 'Abierto: Octubre de 2026',logo: 'logo.png', desc: 'El primer servidor, donde hubieron juegos, amistades y muertes, en un mundo delimitado por una muralla de bedrock desde 0,0 a 3000 bloques que llegaba desde la capa más alta a la más baja.' },
+      { name: 'Cobblecraft', season: 'Servidor anterior', fecha: 'Abierto: Diciembre de 2026',logo: 'logo-cobblecraft.jpeg', desc: 'Mundo de Pokémon que duró 2 días con peleas, acompañantes y compañeros, nunca te perdonaremos Zymemberg.' },
+      { name: 'RedSafio S2', season: 'Temporada actual', fecha: 'Próximamente en 2027',logo: 'logo-s2.jpg', desc: 'Servidor actual y más epico de todos, con tematica medieval, dragones y muchas cosas más. Una nueva era se acerca.' }
     ];
 
     const serverGrid = document.getElementById('serverGrid');
     const serverDetail = document.getElementById('serverDetail');
     const detailLogo = document.getElementById('detailLogo');
     const detailSeason = document.getElementById('detailSeason');
+    const detailFecha = document.getElementById('detailFecha');
     const detailName = document.getElementById('detailName');
     const detailDesc = document.getElementById('detailDesc');
 
@@ -635,6 +637,7 @@
       detailLogo.src = s.logo;
       detailLogo.alt = 'Logo de ' + s.name;
       detailSeason.textContent = s.season;
+      detailFecha.textContent = s.fecha;
       detailName.textContent = s.name;
       detailDesc.textContent = s.desc;
       serverGrid.classList.add('hidden');
@@ -662,7 +665,11 @@
       const title = document.createElement('h3');
       title.textContent = s.name;
 
-      card.append(img, season, title);
+      const fecha = document.createElement('span');
+      fecha.className = 'server-fecha';
+      fecha.textContent = s.fecha;
+
+      card.append(img, season, title, fecha);
       card.addEventListener('click', () => mostrarServidor(s));
       serverGrid.appendChild(card);
     });
