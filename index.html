@@ -70,9 +70,15 @@
           <li><a href="#" class="nav-link" data-page="modpack"><span class="nav-icon">03</span>ModPack</a></li>
           <li><a href="#" class="nav-link" data-page="servidores"><span class="nav-icon">04</span>Servidores</a></li>
           <li><a href="#" class="nav-link" data-page="anuncios"><span class="nav-icon">05</span>Anuncios</a></li>
+          <li><a href="#" class="nav-link" data-page="unirse"><span class="nav-icon">06</span>Cómo unirse</a></li>
+          <li><a href="#" class="nav-link" data-page="faq"><span class="nav-icon">07</span>FAQ</a></li>
+          <li><a href="#" class="nav-link" data-page="galeria"><span class="nav-icon">08</span>Galería</a></li>
         </ul>
       </nav>
-      <button class="logout-btn" id="logoutBtn" type="button">Cerrar sesión</button>
+      <div class="sidebar-bottom">
+        <button class="theme-btn" id="themeBtn" type="button">Tema claro</button>
+        <button class="logout-btn" id="logoutBtn" type="button">Cerrar sesión</button>
+      </div>
     </aside>
 
     <main class="content">
@@ -107,6 +113,12 @@
             <button class="neon-btn" id="revealBtn" type="button">Mostrar</button>
             <button class="neon-btn ghost" id="copyBtn" type="button" disabled>Copiar</button>
           </div>
+        </div>
+
+        <div class="social-row">
+          <a class="neon-btn ghost" id="linkDiscord" href="#" target="_blank" rel="noopener">Discord</a>
+          <a class="neon-btn ghost" id="linkYoutube" href="#" target="_blank" rel="noopener">YouTube</a>
+          <a class="neon-btn ghost" id="linkTiktok" href="#" target="_blank" rel="noopener">TikTok</a>
         </div>
 
         <p class="intro">
@@ -159,6 +171,13 @@
           <a class="neon-btn download-btn" id="downloadBtn" href="#" download>Descargar ModPack</a>
         </div>
 
+        <div class="mod-tools">
+          <input type="search" id="modSearch" class="search-input" placeholder="Buscar mod...">
+          <select id="modFilter" class="search-input">
+            <option value="">Todas las categorías</option>
+          </select>
+        </div>
+
         <div class="mod-grid" id="modGrid"></div>
       </section>
 
@@ -168,6 +187,8 @@
         <p class="page-sub">Todas las temporadas de RedSafio</p>
 
         <div class="server-grid" id="serverGrid"></div>
+
+        <div class="timeline" id="timeline"></div>
 
         <div class="server-detail hidden" id="serverDetail">
           <img id="detailLogo" class="server-detail-logo" alt="">
@@ -185,6 +206,67 @@
         <div class="announce-list" id="allAnnounces"></div>
       </section>
 
+      <!-- ---------- CÓMO UNIRSE ---------- -->
+      <section class="page" id="page-unirse">
+        <h2 class="page-title">Cómo unirse</h2>
+        <p class="page-sub">Sigue estos pasos para entrar a RedSafio</p>
+        <ol class="steps">
+          <li>
+            <h3>Instala Forge 1.20.1</h3>
+            <p>Descarga el instalador de Forge para Minecraft 1.20.1 desde su web oficial.</p>
+          </li>
+          <li>
+            <h3>Descarga el ModPack</h3>
+            <p>Usa el botón de descarga del apartado ModPack y descomprime el archivo.</p>
+          </li>
+          <li>
+            <h3>Copia los mods</h3>
+            <p>Pon los archivos del pack en la carpeta de mods de tu instalación de Minecraft.</p>
+          </li>
+          <li>
+            <h3>Consigue la IP</h3>
+            <p>Está en el apartado Inicio. Se desbloquea el 1 de abril de 2027.</p>
+          </li>
+          <li>
+            <h3>Entra y lee las normas</h3>
+            <p>Añade la IP en Multijugador y revisa las normas antes de jugar.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ---------- FAQ ---------- -->
+      <section class="page" id="page-faq">
+        <h2 class="page-title">Preguntas frecuentes</h2>
+        <p class="page-sub">Las dudas más habituales</p>
+        <details class="faq-item">
+          <summary>¿Qué versión de Minecraft necesito?</summary>
+          <p>Minecraft Java Edition 1.20.1 con Forge.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Dónde está la IP del servidor?</summary>
+          <p>En el apartado Inicio. Se muestra cuando llegue su fecha de desbloqueo.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuánto puedo jugar al día?</summary>
+          <p>Hay un máximo de 2 horas diarias, según las normas.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo sé qué mods llevo?</summary>
+          <p>En el apartado ModPack tienes la lista completa con un resumen de cada uno.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Dónde veo los anuncios?</summary>
+          <p>En Inicio aparece el más nuevo. Todos están en el apartado Anuncios.</p>
+        </details>
+      </section>
+
+      <!-- ---------- GALERÍA ---------- -->
+      <section class="page" id="page-galeria">
+        <h2 class="page-title">Galería</h2>
+        <p class="page-sub">Capturas de RedSafio</p>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
     </main>
   </div>
 
@@ -200,6 +282,12 @@
     // Enlace de descarga del modpack (.zip o similar).
     const MODPACK_URL = 'tu-enlace-del-modpack.zip';
     document.getElementById('downloadBtn').href = MODPACK_URL;
+
+    // Enlaces de redes sociales (cámbialos por los reales).
+    const SOCIAL = { discord: '#', youtube: '#', tiktok: '#' };
+    document.getElementById('linkDiscord').href = SOCIAL.discord;
+    document.getElementById('linkYoutube').href = SOCIAL.youtube;
+    document.getElementById('linkTiktok').href = SOCIAL.tiktok;
 
     // Cuentas fijas: siempre disponibles en cualquier navegador
     const DEFAULT_USERS = [
@@ -431,15 +519,49 @@
     ];
 
     const modGrid = document.getElementById('modGrid');
-    MODS.forEach(m => {
-      const card = document.createElement('article');
-      card.className = 'mod-card';
-      card.innerHTML = '<div class="mod-head"><h3></h3><span class="tag"></span></div><p></p>';
-      card.querySelector('h3').textContent = m.name;
-      card.querySelector('.tag').textContent = m.cat;
-      card.querySelector('p').textContent = m.desc;
-      modGrid.appendChild(card);
+    const modSearch = document.getElementById('modSearch');
+    const modFilter = document.getElementById('modFilter');
+
+    // Rellena el filtro con las categorías existentes, sin repetir
+    [...new Set(MODS.map(m => m.cat))].sort().forEach(cat => {
+      const opt = document.createElement('option');
+      opt.value = cat;
+      opt.textContent = cat;
+      modFilter.appendChild(opt);
     });
+
+    function renderMods() {
+      const texto = modSearch.value.trim().toLowerCase();
+      const cat = modFilter.value;
+      modGrid.innerHTML = '';
+
+      const lista = MODS.filter(m =>
+        (!cat || m.cat === cat) &&
+        (!texto || m.name.toLowerCase().includes(texto) || m.desc.toLowerCase().includes(texto))
+      );
+
+      if (lista.length === 0) {
+        const vacio = document.createElement('p');
+        vacio.className = 'announce-empty';
+        vacio.textContent = 'No se encontraron mods.';
+        modGrid.appendChild(vacio);
+        return;
+      }
+
+      lista.forEach(m => {
+        const card = document.createElement('article');
+        card.className = 'mod-card';
+        card.innerHTML = '<div class="mod-head"><h3></h3><span class="tag"></span></div><p></p>';
+        card.querySelector('h3').textContent = m.name;
+        card.querySelector('.tag').textContent = m.cat;
+        card.querySelector('p').textContent = m.desc;
+        modGrid.appendChild(card);
+      });
+    }
+
+    modSearch.addEventListener('input', renderMods);
+    modFilter.addEventListener('change', renderMods);
+    renderMods();
 
     // ============ TABLÓN DE ANUNCIOS ============
     // Para añadir un anuncio, copia una línea y edítala.
@@ -549,6 +671,56 @@
     });
 
     document.getElementById('backServers').addEventListener('click', volverAlListado);
+
+    // ============ LÍNEA DE TIEMPO ============
+    const timeline = document.getElementById('timeline');
+    SERVERS.forEach(s => {
+      const item = document.createElement('div');
+      item.className = 'tl-item';
+      const titulo = document.createElement('h4');
+      titulo.textContent = s.name;
+      const temporada = document.createElement('span');
+      temporada.textContent = s.season;
+      item.append(titulo, temporada);
+      timeline.appendChild(item);
+    });
+
+    // ============ GALERÍA ============
+    // Para añadir capturas, pon el archivo en la carpeta y añade una línea:
+    // { src: 'captura1.png', caption: 'Descripción' }
+    const GALLERY = [];
+
+    const galleryGrid = document.getElementById('galleryGrid');
+    if (GALLERY.length === 0) {
+      const vacio = document.createElement('p');
+      vacio.className = 'announce-empty';
+      vacio.textContent = 'Aún no hay capturas.';
+      galleryGrid.appendChild(vacio);
+    }
+    GALLERY.forEach(g => {
+      const fig = document.createElement('figure');
+      fig.className = 'gallery-item';
+      const img = document.createElement('img');
+      img.src = g.src;
+      img.alt = g.caption;
+      const cap = document.createElement('figcaption');
+      cap.textContent = g.caption;
+      fig.append(img, cap);
+      galleryGrid.appendChild(fig);
+    });
+
+    // ============ TEMA CLARO / OSCURO ============
+    const themeBtn = document.getElementById('themeBtn');
+    function aplicarTema(claro) {
+      document.body.classList.toggle('light', claro);
+      themeBtn.textContent = claro ? 'Tema oscuro' : 'Tema claro';
+    }
+    aplicarTema(localStorage.getItem('redsafio_tema') === 'claro');
+    themeBtn.addEventListener('click', () => {
+      const claro = !document.body.classList.contains('light');
+      localStorage.setItem('redsafio_tema', claro ? 'claro' : 'oscuro');
+      aplicarTema(claro);
+    });
 
     // ============ AL CARGAR ============
     const hasSession = !!sessionStorage.getItem('redsafio_session');
