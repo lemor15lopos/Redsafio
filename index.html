@@ -201,8 +201,11 @@
     const MODPACK_URL = 'tu-enlace-del-modpack.zip';
     document.getElementById('downloadBtn').href = MODPACK_URL;
 
-    // Cuenta por defecto: usuario Lemor, contraseña Safio
-    const DEFAULT_USER = { user: 'Lemor', pass: 'Safio' };
+    // Cuentas fijas: siempre disponibles en cualquier navegador
+    const DEFAULT_USERS = [
+      { user: 'Lemor', pass: 'Safio' },
+      { user: 'abrinyaa', pass: 'Shiro23' }
+    ];
 
     // ============ USUARIOS ============
     function getUsers() {
@@ -212,9 +215,9 @@
       } catch (e) {
         users = [];
       }
-      if (!users.some(u => u.user === DEFAULT_USER.user)) {
-        users.unshift(DEFAULT_USER);
-      }
+      DEFAULT_USERS.forEach(d => {
+        if (!users.some(u => u.user === d.user)) users.unshift(d);
+      });
       return users;
     }
 
