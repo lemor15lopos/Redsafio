@@ -569,7 +569,6 @@
     // Para añadir un anuncio, copia una línea y edítala.
     // El primero de la lista es el más nuevo y aparece arriba.
     const ANNOUNCEMENTS = [
-      { date: '2026-12-16', title: 'La ruleta girará y el mundo cambiará.', text: 'Se acerca una temporada más difícil: los enemigos han aprendido nuevos trucos, la mina guarda sorpresas y el dolor de la derrota tendrá su propia ceremonia. Preparad el equipo, revisad vuestras reservas y estad atentos al chat.' },
       { date: '2026-12-16', title: 'Nuevas imágenes en la galería', text: 'Hemos añadido dos imágenes nuevas a la galería: el logo de RedSafio y el banner.' },
       { date: '2026-12-15', title: 'Bienvenidos a RedSafio S2', text: 'La temporada 2 ya está en marcha. Revisa las normas antes de entrar.' }
     ];
@@ -698,6 +697,7 @@
     // ============ GALERÍA ============
     // Para añadir capturas, pon el archivo en la carpeta y añade una línea:
     // { src: 'captura1.png', caption: 'Descripción' }
+    // Los vídeos también valen: { src: 'video1.mp4', caption: 'Descripción' }
     const GALLERY = [
       { src: 'logo.png', caption: 'Logo de RedSafio' },
       { src: 'banner.jpg', caption: 'Banner de RedSafio' }
@@ -713,12 +713,22 @@
     GALLERY.forEach(g => {
       const fig = document.createElement('figure');
       fig.className = 'gallery-item';
-      const img = document.createElement('img');
-      img.src = g.src;
-      img.alt = g.caption;
+      const esVideo = /\.(mp4|webm|mov)$/i.test(g.src);
+      let media;
+      if (esVideo) {
+        media = document.createElement('video');
+        media.src = g.src;
+        media.controls = true;
+        media.preload = 'metadata';
+        media.playsInline = true;
+      } else {
+        media = document.createElement('img');
+        media.src = g.src;
+        media.alt = g.caption;
+      }
       const cap = document.createElement('figcaption');
       cap.textContent = g.caption;
-      fig.append(img, cap);
+      fig.append(media, cap);
       galleryGrid.appendChild(fig);
     });
 
