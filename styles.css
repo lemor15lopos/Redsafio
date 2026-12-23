@@ -548,6 +548,39 @@ body {
   line-height: 1.5;
 }
 
+/* ---------- Normas: dimensiones y extras ---------- */
+.extra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.extra-card {
+  padding: 18px 20px;
+  background: linear-gradient(160deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--rojo-oscuro);
+  border-radius: 12px;
+}
+
+.extra-card h3 {
+  font-family: var(--display);
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: var(--rojo);
+  margin-bottom: 10px;
+}
+
+.extra-card ul {
+  padding-left: 18px;
+  color: var(--texto-suave);
+  line-height: 1.6;
+}
+
+.extra-card strong {
+  color: var(--texto);
+}
+
 /* ---------- ModPack ---------- */
 .mod-grid {
   display: grid;
